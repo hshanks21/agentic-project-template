@@ -1,17 +1,7 @@
-<!--
-════════════════════════════════════════════════════════════════════════════
-ABOUT THIS DOCUMENT — README.md
-Purpose : The front door. What this project is, how to run it, and an index to
-          every other doc. The first thing a human OR an agent reads.
-Audience: Everyone — new contributors, users, and agents orienting themselves.
-Update  : Whenever the elevator pitch, quickstart, or doc set changes.
-Belongs : One-paragraph "what & why", quickstart/setup, a table linking the
-          other docs in reading order, tech-stack summary.
-NOT here: Deep design rationale (→ ARCHITECTURE.md), the plan (→ PLAN.md),
-          data model (→ SCHEMA.md). Keep it a map, not the territory.
-Delete this comment block once the README holds real content.
-════════════════════════════════════════════════════════════════════════════
--->
+<!-- TEMPLATE NOTE — delete once filled in.
+Purpose: the front door. What this is, how to run it, where the docs are.
+Update:  when the pitch, quickstart or doc set changes.
+Not here: the plan, design rationale or data model. Link to them instead. -->
 
 # <Project Name>
 
@@ -20,25 +10,27 @@ Delete this comment block once the README holds real content.
 ## Quickstart
 
 ```bash
-# clone, install, run — the shortest path to "it's working locally"
+git config core.hooksPath .githooks   # once per clone: enables the secret scan
+cp .env.example .env                  # then fill in real values
+# install, run — the shortest path to "it's working locally"
+./scripts/check.sh                    # lint, types, tests
 ```
 
-## Documentation (read in this order)
+## Documentation
 
-| # | Document | What it defines |
-|---|----------|-----------------|
-| 1 | [PLAN.md](./PLAN.md) | The build roadmap — milestones, scope, acceptance. **Start here.** |
-| 2 | [ARCHITECTURE.md](./ARCHITECTURE.md) | Components, data flow, key decisions. |
-| 3 | [SCHEMA.md](./SCHEMA.md) | Data model + invariants. |
-| 4 | [AGENTS.md](./AGENTS.md) | How agents/contributors operate here. |
-| 5 | [DESIGN.md](./DESIGN.md) | UI/UX spec + design tokens. |
-
-**Planning:** [ROADMAP.md](./ROADMAP.md) (committed next work) ·
-[IDEAS.md](./IDEAS.md) (backlog of maybes) ·
-[HANDOFF.md](./HANDOFF.md) (where we left off / what's next).
-
-**Releasing:** [RELEASING.md](./RELEASING.md) (tag-per-version procedure) ·
-[CHANGELOG.md](./CHANGELOG.md) (what shipped, per version).
+| Document | What it defines |
+|----------|-----------------|
+| [PLAN.md](./PLAN.md) | Committed work, now and next. **Start here.** |
+| [HANDOFF.md](./HANDOFF.md) | Where we left off and the next step. |
+| [AGENTS.md](./AGENTS.md) | How agents and contributors work here. |
+| [docs/specs/](./docs/specs/) | One spec per task: scope, acceptance criteria, how to verify. |
+| [docs/decisions/](./docs/decisions/) | Why we chose what we chose. |
+| [ARCHITECTURE.md](./ARCHITECTURE.md) | Components and data flow. |
+| [SCHEMA.md](./SCHEMA.md) | Data model and invariants. |
+| [DESIGN.md](./DESIGN.md) | UI/UX spec and design tokens. |
+| [IDEAS.md](./IDEAS.md) | Maybes. Not committed. |
+| [RELEASING.md](./RELEASING.md) | How to cut a version. |
+| [CHANGELOG.md](./CHANGELOG.md) | What shipped, per version. |
 
 ## Tech stack
 

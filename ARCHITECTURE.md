@@ -1,20 +1,7 @@
-<!--
-════════════════════════════════════════════════════════════════════════════
-ABOUT THIS DOCUMENT — ARCHITECTURE.md
-Purpose : How the system is put together and WHY. The components, how data
-          flows between them, and the load-bearing technical decisions +
-          their tradeoffs.
-Audience: Anyone (human or agent) about to change the system and needing the
-          mental model first — so they don't fight the design.
-Update  : When a component, boundary, data flow, or key decision changes.
-Belongs : Component overview, data-flow description/diagram, the consistency/
-          concurrency model, key decisions WITH the tradeoffs considered,
-          explicit non-goals.
-NOT here: Row-level data model (→ SCHEMA.md), the build order (→ PLAN.md),
-          UI specifics (→ DESIGN.md).
-Delete this comment block once ARCHITECTURE holds real content.
-════════════════════════════════════════════════════════════════════════════
--->
+<!-- TEMPLATE NOTE — delete once filled in.
+Purpose: how the system fits together, for anyone about to change it.
+Update:  when a component, boundary or data flow changes.
+Not here: tables (SCHEMA.md), build order (PLAN.md), UI (DESIGN.md). -->
 
 # ARCHITECTURE — <Project Name>
 
@@ -37,9 +24,11 @@ Delete this comment block once ARCHITECTURE holds real content.
 <How the system stays correct under parallel access / failure. State the
 invariants that must always hold.>
 
-## Key decisions (with tradeoffs)
+## Key decisions
 
-- **<Decision>** — chose X over Y because <reason>. Tradeoff: <what we gave up>.
+Reasons and tradeoffs live in [docs/decisions/](./docs/decisions/). List the ones that shape the system:
+
+- <decision, one line> — <link to its file>
 
 ## Non-goals
 

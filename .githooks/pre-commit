@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Blocks commits that contain secrets. Enable once per clone:
+#   git config core.hooksPath .githooks
+set -uo pipefail
+
+blocked=0
+
+# 1. Secret files, even if force-added past .gitignore.
+while IFS= read -r -d '' file; do
+  case "${file##*/}" in
+    .env.example) ;;
+    .env|.env.*|*.env|*.pem|*.key)
+      echo "pre-commit: refusing to commit secret file: $file" >&2
+      blocked=1 ;;
+  esac
+done < <(git diff --cached --name-only --diff-filter=ACMR -z)
+
+# 2. Common key formats in added lines. Prints only file names, never the secret.
+pattern='-----BEGIN [A-Z ]*PRIVATE KEY|AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{50}|sk-ant-[A-Za-z0-9_-]{20}|sk-proj-[A-Za-z0-9_-]{20}|xox[abprs]-[A-Za-z0-9-]{10}'
+while IFS= read -r -d '' file; do
+  if git diff --cached --no-color --no-ext-diff -U0 -- ":(top,literal)$file" | grep '^+' | grep -E -e "$pattern" >/dev/null; then
+    echo "pre-commit: possible secret in: $file" >&2
+    blocked=1
+  fi
+done < <(git diff --cached --name-only --diff-filter=ACMR -z)
+
+# 3. Deeper scan when gitleaks (8.19 or later) is installed.
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks git --pre-commit --staged --redact --no-banner || blocked=1
+else
+  echo "pre-commit: gitleaks not installed, ran the basic secret scan only." >&2
+fi
+
+if [ "$blocked" -ne 0 ]; then
+  echo "pre-commit: commit blocked. Remove the secret, and rotate it if it was real." >&2
+  exit 1
+fi

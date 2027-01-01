@@ -1,62 +1,66 @@
-# Agentic Project Doc Template
+# Agentic Project Template
 
-A reusable **documentation scaffold** for software projects — especially ones built
-with (or by) AI coding agents. Clone/generate from this template and you start every
-project with a consistent, discoverable set of docs instead of reinventing them.
+A starting point for software projects built with AI coding agents. It gives an agent
+three things: **context** it can find, **tasks** it can finish, and **checks** it can't
+talk its way past.
 
-The core insight: **durable, discoverable context is what makes both humans AND
-agents effective.** Agents perform dramatically better when the "why", the plan, the
-data model, and the conventions live in predictable files they can find — rather than
-being trapped in one person's head or a chat history that scrolls away.
+## Start a new project
 
-## The standard file set
+1. Click **Use this template** on GitHub (enable it under Settings → Template
+   repository), or copy the files into a new repo. Include the dotfiles.
+2. **Delete this file.** It describes the template, not your project.
+3. Turn on the secret scan: `git config core.hooksPath .githooks` (once per clone).
+   Installing [gitleaks](https://github.com/gitleaks/gitleaks) makes it more thorough.
+4. Fill in the commands in `scripts/check.sh` and `AGENTS.md`. The check fails until you
+   configure at least one command.
+5. Fill in `README.md` and `PLAN.md`, deleting each `TEMPLATE NOTE` comment as you go.
+6. Delete what you don't need, along with its links in `AGENTS.md` and `README.md`:
+   no UI → `DESIGN.md`; no datastore → `SCHEMA.md`; no releases → `RELEASING.md`.
+7. Copy `docs/specs/_TEMPLATE.md` to write your first task.
 
-| File | Purpose | Applies to |
-|---|---|---|
-| `README.md` | What the project is; quickstart; index to the other docs. | Every project |
-| `PLAN.md` | The build roadmap — phased milestones, scope, acceptance criteria. **Start here.** | Every project |
-| `ARCHITECTURE.md` | Components, data flow, and the key technical decisions/tradeoffs. | Every project |
-| `SCHEMA.md` | The data model — tables/types, DDL, and the invariants that keep it correct. | Any data-backed project |
-| `AGENTS.md` | The agent operating protocol — conventions, guardrails, how work flows. **Auto-loaded by most agent tools.** | Every agent-built project |
-| `DESIGN.md` | UI/UX spec + design tokens (colors, spacing, type). | Any project with a UI |
-| `ROADMAP.md` | Committed next work with acceptance criteria (what you WILL build). | Every project |
-| `IDEAS.md` | Running backlog of "nice-to-have" sparks (what you MIGHT build). | Every project |
-| `HANDOFF.md` | Session-to-session continuity — where we left off, what's next. The successor to ad-hoc SESSION_NOTES. | Every project |
-| `RELEASING.md` | The versioned-release procedure — annotated tag on HEAD per version, semver, approval gate. | Every project |
-| `CHANGELOG.md` | Permanent per-version history of what shipped (Added/Fixed/Changed). | Every project |
+## The loop
 
-### Add project-specific docs as needed
-Some projects need docs beyond the standard set — keep the same "header block +
-skeleton" style. Examples from real projects:
-- `MCP_SERVER.md` — an agent-tool/API contract.
-- `DISPATCH.md` — ops runbook for wiring distributed workers.
-- `API.md`, `DEPLOYMENT.md`, `SECURITY.md`, `RUNBOOK.md`, `ADR/` (decision records).
+Read `HANDOFF.md` → pick up a spec → build on a branch → run `./scripts/check.sh` →
+update the spec and `HANDOFF.md` → human review.
 
-## Why these filenames
+## What's here
 
-- `README.md` is the one true universal standard.
-- `ROADMAP.md`, `CHANGELOG.md`, `CONTRIBUTING.md` are widely-recognized conventions.
-- `AGENTS.md` is the **emerging cross-tool standard** for agent context — many agent
-  tools auto-read it. Tool-specific variants exist and can co-exist or symlink to it:
-  `CLAUDE.md` (Claude Code), `.cursorrules` (Cursor), `.hermes.md` (Hermes Agent).
-- `ARCHITECTURE.md`, `SCHEMA.md`, `DESIGN.md`, `PLAN.md`, `IDEAS.md` are *our*
-  convention — not formal standards, but useful, predictable homes for context that
-  otherwise gets lost. Consistency across your projects is the payoff.
+| File | Purpose |
+|---|---|
+| `AGENTS.md` | Working protocol, commands and guardrails. Auto-loaded by most agent tools. |
+| `HANDOFF.md` | Where the last session stopped. Overwritten each session. |
+| `PLAN.md` | Committed work: Now and Next. |
+| `IDEAS.md` | Maybes. Optional. |
+| `docs/specs/` | One file per task, with acceptance criteria and how to verify them. |
+| `docs/decisions/` | One file per settled decision, so agents don't reopen it. |
+| `ARCHITECTURE.md` | Components and data flow. |
+| `SCHEMA.md` | Data model and invariants. |
+| `DESIGN.md` | UI/UX spec and design tokens. |
+| `CHANGELOG.md` / `RELEASING.md` | What shipped, and how to ship it. |
+| `scripts/check.sh` | One command for lint, types and tests. |
+| `.env.example` | Which variables exist, without the secrets. |
+| `.githooks/pre-commit` | Blocks commits containing secrets. |
+| `.claude/settings.json` | Claude Code permission rules. Other tools ignore it. |
 
-## How to use this template
+CI is left out on purpose. When you add it, have it run `./scripts/check.sh`.
 
-1. **On GitHub:** mark this repo as a *Template repository* (Settings → Template
-   repository), then "Use this template" to start a new project.
-2. **Or locally:** copy the `*.md` files into a fresh repo.
-3. In each file, **read the header block** (the `> ABOUT THIS DOCUMENT` blockquote),
-   fill in the skeleton, then **delete the header block + inline `<!-- guidance -->`
-   comments** once the doc holds real content.
-4. Point `AGENTS.md` (and any tool file like `.hermes.md`/`CLAUDE.md`) at the deeper
-   docs so agents actually load them.
-5. Delete files you don't need (no UI → drop `DESIGN.md`; no datastore → drop
-   `SCHEMA.md`).
+## Keep `AGENTS.md` as the only agent instruction file
+
+Claude Code (2.1.277 and later) and Hermes both read `AGENTS.md` directly. By default,
+adding a tool-specific file **replaces** it instead of adding to it:
+
+- **Claude Code** skips `AGENTS.md` if there is a `CLAUDE.md` or `CLAUDE.local.md`. If you
+  need a `CLAUDE.md`, put `@AGENTS.md` on its first line.
+- **Hermes** loads one type of file, and `.hermes.md` wins over `AGENTS.md`.
+
+## What is enforced and what isn't
+
+`AGENTS.md` is guidance; an agent can ignore it. The pre-commit hook and
+`.claude/settings.json` do block actions, but the hook can be skipped with `--no-verify`
+and the permission rules match command text, so they don't catch every variation. For a
+hard stop, protect `main` on GitHub and require a pull request.
 
 ## The golden rule
-Don't add a file because it's "standard." Add it because it puts durable context
-where a human or an agent will find it. Keep them current — a stale doc is worse than
-no doc.
+
+Don't add a file because it's "standard." Add it because a human or an agent will use it.
+Keep files current: a stale doc is worse than no doc.

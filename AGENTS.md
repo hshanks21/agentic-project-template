@@ -1,48 +1,55 @@
-<!--
-════════════════════════════════════════════════════════════════════════════
-ABOUT THIS DOCUMENT — AGENTS.md
-Purpose : The operating protocol for anyone (especially AI agents) doing work
-          in this repo. Conventions, guardrails, how work flows, what's
-          enforced vs. trusted.
-Audience: AI coding agents FIRST (many tools auto-load this file), and humans
-          who want the working conventions.
-Update  : When conventions, guardrails, review flow, or "how we work here"
-          change. This is the highest-leverage doc for agent quality.
-Belongs : Roles/responsibilities, the work lifecycle, coding conventions,
-          test/verify expectations, guardrails (what NOT to do), and links to
-          the deeper docs an agent should load (PLAN/ARCHITECTURE/SCHEMA/DESIGN).
-NOT here: The plan itself, the data model — LINK to those, don't duplicate.
-Note    : AGENTS.md is an emerging cross-tool standard. Tool-specific context
-          files (.hermes.md, CLAUDE.md, .cursorrules) can point here or add to it.
-Delete this comment block once AGENTS.md holds real content.
-════════════════════════════════════════════════════════════════════════════
--->
+<!-- TEMPLATE NOTE — delete once filled in.
+Purpose: operating protocol, auto-loaded by most agent tools. Keep it under ~200 lines.
+Update:  when commands, conventions or guardrails change.
+Not here: the plan or data model. Link to them instead. -->
 
 # AGENTS.md — Working Protocol
 
-> Read this before making changes. Then load the docs it links.
+## Every session
+1. **Start:** read [HANDOFF.md](./HANDOFF.md), then the spec it points to in `docs/specs/`.
+2. **Work:** one spec at a time, on its own branch. Stay inside the spec's scope.
+3. **Verify:** run `./scripts/check.sh` and report its real output.
+4. **Stop:** update the spec's status and HANDOFF.md before ending the session.
 
-## Orientation (read these first)
-- [PLAN.md](./PLAN.md) — what we're building and in what order.
-- [ARCHITECTURE.md](./ARCHITECTURE.md) — how it fits together.
-- [SCHEMA.md](./SCHEMA.md) — the data model + invariants.
-- [DESIGN.md](./DESIGN.md) — UI/UX spec + tokens.
+## Load when relevant
+- [PLAN.md](./PLAN.md) — what we're building, now and next.
+- [ARCHITECTURE.md](./ARCHITECTURE.md) — before changing a component or boundary.
+- [docs/decisions/](./docs/decisions/) — before revisiting a settled choice.
+- [SCHEMA.md](./SCHEMA.md) — before touching data or types that mirror it.
+- [DESIGN.md](./DESIGN.md) — before touching UI.
+- [RELEASING.md](./RELEASING.md) — before cutting a release.
+
+## Commands
+| Task | Command |
+|---|---|
+| Setup | `<install command>` |
+| Run locally | `<dev command>` |
+| All checks | `./scripts/check.sh` |
+| Single test | `<command for one test file or case>` |
+| Lint / format | `<command>` |
 
 ## How we work here
-- <e.g. branch-per-unit + PR; small, scoped changes; conventional commits>
-- <e.g. one unit of work = one focused change; don't expand scope mid-task>
+- New work that takes more than a quick fix starts from a spec: copy
+  `docs/specs/_TEMPLATE.md`. Its acceptance criteria define done.
+- Small, scoped changes. Note unrelated problems in HANDOFF.md; don't fix them mid-task.
+- A choice that would be costly to reverse gets a file in `docs/decisions/`.
+- `IDEAS.md` is not a work queue. Never build from it unless asked.
+- <branch naming, commit style, review flow>
 
 ## Coding conventions
-- <language style, formatting, naming, error-handling norms>
+- <language style, naming, error-handling norms>
 - <where types live, how modules are organized>
 
-## Testing & verification (don't trust, verify)
-- <how to run the tests; expectation that changes ship with tests>
-- <run the real command and report real output — never fabricate results>
-
 ## Guardrails (do NOT)
-- <destructive actions requiring human approval>
-- <files/areas off-limits; secrets never committed; etc.>
+- Commit secrets, or read or print the contents of `.env` files. Use `.env.example`
+  to see which variables exist.
+- Delete data, force-push, tag, or release without explicit human approval.
+- Weaken, skip or delete a test or check to make it pass.
+- Bypass the pre-commit hook with `--no-verify`.
+- Claim something works without running it.
+- <project-specific off-limits files or areas>
 
 ## Definition of done
-- <builds, tests pass, docs updated, acceptance criteria met>
+- Every acceptance criterion in the spec is met and was verified.
+- `./scripts/check.sh` passes, with tests covering the change.
+- Affected docs, CHANGELOG.md `[Unreleased]`, the spec status and HANDOFF.md are current.

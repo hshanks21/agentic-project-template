@@ -1,23 +1,7 @@
-<!--
-════════════════════════════════════════════════════════════════════════════
-ABOUT THIS DOCUMENT — RELEASING.md
-Purpose : The versioned-release procedure. Every version gets an annotated git
-          tag on HEAD, a CHANGELOG entry, and an explicit human approval before
-          anything is tagged or pushed. Tags are immutable markers of what was
-          deployed — this doc exists to slow down at the right moments.
-Audience: Whoever cuts a release (human or agent).
-Update  : If the release/versioning convention changes.
-Belongs : The semver rules, the phased tag-and-push workflow, the approval gate,
-          the hard "never" rules.
-NOT here: The changelog itself (→ CHANGELOG.md). This is the HOW; CHANGELOG is
-          the WHAT-shipped.
-Origin  : Distilled from the `release-tagging` agent skill. If you use that
-          skill, it enforces this same flow (it calls the changelog file
-          SESSION_NOTES.md; this template standardizes on CHANGELOG.md — point
-          the skill at CHANGELOG.md, or rename to taste, but keep ONE changelog).
-Delete this comment block once RELEASING is adopted.
-════════════════════════════════════════════════════════════════════════════
--->
+<!-- TEMPLATE NOTE — delete once filled in.
+Purpose: how to cut a version, with human approval before any tag or push.
+Update:  when the release convention changes.
+Not here: what shipped (CHANGELOG.md). -->
 
 # RELEASING — <Project Name>
 
@@ -49,15 +33,18 @@ git branch --show-current                   # expect: main
 git tag -l -n1 | sort -V | tail -5          # recent tags → latest version
 git log origin/main..HEAD --oneline         # commits not yet pushed
 ```
-On a feature branch → merge to `main` first. Detached HEAD → stop.
+On a feature branch → merge to `main` first. Detached HEAD → stop. Uncommitted changes
+→ stop and ask; a release commit holds only the changelog and version bump.
+Run `./scripts/check.sh`. If it fails → stop.
 
 ### Phase 1 — Update CHANGELOG.md
-Prepend the new version at the top (date + summary + Added/Fixed/Changed/Removed).
-See CHANGELOG.md.
+Turn `[Unreleased]` into the new version (date + Added/Fixed/Changed/Removed) and leave
+a fresh, empty `[Unreleased]` above it.
 
 ### Phase 2 — Commit (changelog included in this commit)
 ```bash
-git add -A
+git add CHANGELOG.md <version file>         # by name, never `git add -A`
+git diff --cached --stat                    # confirm nothing else is staged
 git commit -m "<type>: <summary> (vX.Y.Z)
 
 - what / why / notes"
@@ -72,7 +59,7 @@ Type prefix (`feat|fix|refactor|docs|chore`), version in the subject `(vX.Y.Z)`.
 Proposed tag: vX.Y.Z   (<MAJOR/MINOR/PATCH> — one-line justification)
 Push target:  main → origin
 On approval:  git tag -a vX.Y.Z -m "vX.Y.Z - <summary>"
-              git push origin main --tags
+              git push --atomic origin main vX.Y.Z
 ```
 A question or vague reply is NOT approval.
 
@@ -83,12 +70,14 @@ git tag -a vX.Y.Z -m "vX.Y.Z - <one-line summary>"
 
 ### Phase 5 — Push commits + tag together, then verify
 ```bash
-git push origin main --tags
+git push --atomic origin main vX.Y.Z        # only this tag; both land or neither does
 git ls-remote --tags origin "vX.Y.Z"        # confirm it landed
 ```
+**If `main` is protected:** land the Phase 2 commit through a pull request, pull `main`,
+then do Phases 3–4 and push only the tag: `git push origin vX.Y.Z`.
 
 ## Hard rules
 **Never:** tag/push before approval · tag a non-HEAD commit · move/overwrite a
-pushed tag · lightweight tags · release from anywhere but `main`.
+pushed tag · `git push --tags` (pushes every local tag) · lightweight tags · release from anywhere but `main`.
 **Always:** wait for approval · annotated tag on HEAD · semver with `v` ·
-changelog in the tagged commit · push with `--tags` and verify on the remote.
+changelog in the tagged commit · push that one tag by name and verify on the remote.
