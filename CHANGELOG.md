@@ -1,19 +1,7 @@
-<!--
-════════════════════════════════════════════════════════════════════════════
-ABOUT THIS DOCUMENT — CHANGELOG.md
-Purpose : The permanent, human-readable history of what shipped in each version.
-          One entry per release tag. The record of WHAT changed and when.
-Audience: Users, contributors, future-you, agents auditing history.
-Update  : At every release, as part of the tagged commit (see RELEASING.md).
-          Prepend the newest version at the top; never rewrite past entries.
-Belongs : Per-version sections (version + date) grouped into Added / Fixed /
-          Changed / Removed. Omit empty groups.
-NOT here: The release procedure (→ RELEASING.md), volatile working state
-          (→ HANDOFF.md). This is the durable shipped-history layer.
-Format  : Loosely follows "Keep a Changelog" + semantic versioning.
-Delete this comment block once the CHANGELOG has real entries.
-════════════════════════════════════════════════════════════════════════════
--->
+<!-- TEMPLATE NOTE — delete once filled in.
+Purpose: permanent record of what shipped in each version.
+Update:  add to [Unreleased] as work lands; RELEASING.md turns it into a version.
+Not here: the release procedure (RELEASING.md), working state (HANDOFF.md). -->
 
 # Changelog
 

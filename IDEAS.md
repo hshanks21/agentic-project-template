@@ -1,22 +1,11 @@
-<!--
-════════════════════════════════════════════════════════════════════════════
-ABOUT THIS DOCUMENT — IDEAS.md
-Purpose : A living backlog of "nice-to-have" / future feature sparks. Cheap to
-          capture, expensive to lose. NOT commitments — a place to think out loud.
-Audience: The team (human + agents) capturing and browsing possibilities.
-Update  : Any time an idea strikes. Prune when an item graduates to ROADMAP or
-          is explicitly dropped.
-Belongs : Themed bullets of possible features, moonshots, "what if". Keep it
-          scannable — group by theme as it grows.
-NOT here: Committed work (→ ROADMAP.md). If it has acceptance criteria and
-          intent, it belongs in ROADMAP.
-Delete this comment block once IDEAS holds real content.
-════════════════════════════════════════════════════════════════════════════
--->
+<!-- TEMPLATE NOTE — delete once filled in.
+Purpose: cheap capture for maybes. Not commitments, and not an agent work queue.
+Update:  any time. Prune items that are promoted to PLAN.md or dropped.
+Optional: delete this file if you track ideas elsewhere. -->
 
 # IDEAS — <Project Name>
 
-Running backlog of maybes. Add freely; promote to `ROADMAP.md` when one earns
+Running backlog of maybes. Add freely; promote to `PLAN.md` when one earns
 real intent.
 
 ## <Theme A>

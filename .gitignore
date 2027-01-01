@@ -1,15 +1,23 @@
-# Dependencies
+# Dependencies / build output
 node_modules/
 .venv/
 __pycache__/
 dist/
 build/
+coverage/
 
 # Secrets — settings in config, secrets in env; NEVER commit env files
 .env
 .env.*
 *.env
-infra/*.env
+!.env.example
+*.pem
+*.key
+
+# Personal agent settings (shared ones are committed)
+CLAUDE.local.md
+.claude/settings.local.json
+.claude/worktrees/
 
 # OS / editor
 .DS_Store
